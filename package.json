@@ -2,6 +2,9 @@
   "name": "workerd-cell",
   "private": true,
   "type": "module",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
   "dependencies": {
     "hono": "^4"
   },
