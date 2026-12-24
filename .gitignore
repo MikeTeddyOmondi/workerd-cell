@@ -1,0 +1,5 @@
+deploy.env
+bin/
+.celld/
+node_modules/
+dist/

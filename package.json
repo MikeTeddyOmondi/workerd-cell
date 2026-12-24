@@ -1,0 +1,13 @@
+{
+  "name": "workerd-cell",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hono": "^4"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6",
+    "svelte": "^5",
+    "vite": "^7"
+  }
+}
