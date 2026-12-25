@@ -31,9 +31,12 @@ build:
 dev: build
     bin/celld dev .
 
-# Upload the app to the cell's bucket; the cell serves it without a restart
+# Upload the app to the cell's bucket; the cell serves it without a restart.
+# celld 0.6.3 takes Worker variables only from the config's `vars` (it refuses CELLD_VAR_*),
+# so TRIGGER_SECRET from deploy.env goes into a throwaway copy of wrangler.jsonc.
 deploy: build
-    bin/celld deploy . --bucket "$CELLD_BUCKET" --endpoint "$S3_ENDPOINT"
+    bun -e 'const f=require("fs"); const c=JSON.parse(f.readFileSync("wrangler.jsonc","utf8").replace(/^\s*\/\/.*$/gm,"")); if (process.env.TRIGGER_SECRET) c.vars={TRIGGER_SECRET:process.env.TRIGGER_SECRET}; f.writeFileSync("wrangler.deploy.json",JSON.stringify(c))'
+    bin/celld deploy --config wrangler.deploy.json --bucket "$CELLD_BUCKET" --endpoint "$S3_ENDPOINT"; s=$?; rm -f wrangler.deploy.json; exit $s
 
 # 500 people try to hold a seat at once on a fresh 100-seat event: exactly 100 get one
 stress event="stress" url=env("CELL_URL", ""):

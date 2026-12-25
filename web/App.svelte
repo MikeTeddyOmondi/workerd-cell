@@ -77,6 +77,7 @@
 
 <main>
   <h1>Event <code>{event}</code></h1>
+  {#if data.poster}<img class="poster" src={data.poster} alt="Poster for {event}" />{/if}
   <p class="sub">One Durable Object owns these 100 seats: its own SQLite, an alarm for unpaid holds, and WebSockets for everyone watching.</p>
 
   <section class="controls">
@@ -125,6 +126,13 @@
     max-width: 760px;
     margin: 2rem auto;
     padding: 0 1rem;
+  }
+  .poster {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    margin: 0.5rem 0 1rem;
+    border-radius: 8px;
   }
   .sub {
     color: #9aa0a6;

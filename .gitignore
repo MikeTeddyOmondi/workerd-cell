@@ -3,3 +3,5 @@ bin/
 .celld/
 node_modules/
 dist/
+.env
+wrangler.deploy.json
