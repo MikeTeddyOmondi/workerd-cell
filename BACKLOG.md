@@ -5,7 +5,7 @@
 Needs locci-storage 0.7.0 (bucket triggers) live on prod. Then: a public
 `posters` bucket, a trigger on it pointing at
 `https://workerd-cell-s4bovnen.spark.locci.cloud/hooks/storage` with prefix
-`posters/`, `TRIGGER_SECRET` set on the cell (`CELLD_VAR_TRIGGER_SECRET`), and
+`posters/`, the trigger's secret as `TRIGGER_SECRET` in `deploy.env`, and
 `just deploy`. Check: open `?event=launch`, upload `posters/launch/...` with an
 S3 key, see it appear.
 

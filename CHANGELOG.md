@@ -11,5 +11,9 @@
   seat map. The bucket must be public, since the poster is the event's
   `object.url`. Tested locally with celld against a locci-storage test API on
   thanos RustFS: the poster appeared on an already open page.
+- `just deploy` puts `TRIGGER_SECRET` from `deploy.env` into the Worker's
+  `vars` through a throwaway `wrangler.deploy.json`. celld 0.6.3 refuses to
+  start when any `CELLD_VAR_*` variable is set on the cell, so a Spark env
+  variable is the wrong place for it.
 - `.env` is now ignored: `celld dev` reads it as Worker variables, so it holds
   secrets such as `TRIGGER_SECRET`.
